@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 1$, prove the two equalities",
+      "id": "positive-degree",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a partition $\\lambda\\vdash n$, let $m_j$ be the multiplicity of its part $j$ and let $z_\\lambda=\\prod_{j=1}^n j^{m_j}m_j!$.",
+      "id": "partition-and-weight",
+      "lean_fragment": "let counts := (lam.parts.map Nat.pred).toFinsupp\n  let centralizerSize : ℕ := counts.prod fun i m => (i + 1) ^ m * Nat.factorial m\n  (centralizerSize : ℚ)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form the multiset $\\operatorname{Ev}(\\lambda)$ by independently replacing each occurrence of a part $a$ by $2a$ or by two parts $(a,a)$, then sorting the parts. Count coincident outcomes with multiplicity.",
+      "id": "ev-replacements",
+      "lean_fragment": "| [] => [[]]\n  | a :: parts =>\n    (evTypes parts).map (2 * a :: ·) ++ (evTypes parts).map (fun ρ => a :: a :: ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $R_3(2n)$ be the set of partitions of $2n$ into at most three parts, each even.",
+      "id": "even-shapes",
+      "lean_fragment": "(Finset.Nat.antidiagonalTuple 3 m).filter fun μ =>\n    μ 1 ≤ μ 0 ∧ μ 2 ≤ μ 1 ∧ ∀ i, Even (μ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target evaluates the characters by the three-variable Frobenius coefficient formula (Lemma 3.1 and equation (5.2)), with $\\mu$ padded with zeros to length three and $(n,n)$ represented by $(n,n,0)$.",
+      "id": "character-coefficient",
+      "lean_fragment": "let alternant := (x 0 - x 1) * (x 0 - x 2) * (x 1 - x 2)\n  let powerSums := (ρ.map (MvPolynomial.psum (Fin 3) ℤ)).prod\n  (alternant * powerSums).coeff\n    (Finsupp.equivFunOnFinite.symm fun i => μ i + (2 - (i : ℕ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{\\lambda\\vdash n}\\frac{1}{z_\\lambda}\n\\sum_{\\rho\\in\\operatorname{Ev}(\\lambda)}\\sum_{\\mu\\in R_3(2n)}\n(-1)^{\\ell(\\rho)}\\chi^\\mu_\\rho\n=\n\\sum_{\\lambda\\vdash n}\\frac{1}{z_\\lambda}\n\\sum_{\\rho\\in\\operatorname{Ev}(\\lambda)}\\chi^{(n,n)}_\\rho",
+      "id": "first-weighted-equality",
+      "lean_fragment": "HSW17.leftAverage n = HSW17.rightAverage n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{\\rho\\in\\operatorname{Ev}(\\lambda)}\\chi^{(n,n)}_\\rho\n=\n\\begin{cases}\n\\binom{n/2+2}{2},& n\\text{ even},\\\\\n0,& n\\text{ odd}.",
+      "id": "parity-value",
+      "lean_fragment": "HSW17.rightAverage n = if Even n then (((n / 2 + 2).choose 2 : ℕ) : ℚ) else 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4a6a139d1b25928b449ffd32276aa45e4fba128f",
+  "reading": {
+    "en": {
+      "contribution": "The target captures the equality of the two weighted averages and the closed form for their common value, using explicit three-variable polynomial coefficients for the characters.",
+      "credit": "David J. Hemmer, Armin Straub, and Karlee J. Westrem pose Conjecture 6.1 in arXiv:2509.02796v1. Their §§4–5 prove the single-part-size case of the pointwise identity (2.4). The fixed TrureTuring declaration later proves both weighted equalities in the coefficient model.",
+      "motivation": "The reciprocal centralizer weights combine the Ev character sums over all partitions of a positive size into a quantity with a simple parity-dependent evaluation.",
+      "statement": "For a partition $\\lambda\\vdash n$, let $m_j$ be the multiplicity of its part $j$ and let $z_\\lambda=\\prod_{j=1}^n j^{m_j}m_j!$. Form the multiset $\\operatorname{Ev}(\\lambda)$ by independently replacing each occurrence of a part $a$ by $2a$ or by two parts $(a,a)$, then sorting the parts. Count coincident outcomes with multiplicity. Let $R_3(2n)$ be the set of partitions of $2n$ into at most three parts, each even. Here $\\ell(\\rho)$ is the number of parts of $\\rho$, and $\\chi^\\mu_\\rho$ is the irreducible character of the symmetric group $S_{2n}$ indexed by $\\mu$, evaluated at cycle type $\\rho$.\n\nFor every integer $n\\ge 1$, prove the two equalities\n\n$$\n\\sum_{\\lambda\\vdash n}\\frac{1}{z_\\lambda}\n\\sum_{\\rho\\in\\operatorname{Ev}(\\lambda)}\\sum_{\\mu\\in R_3(2n)}\n(-1)^{\\ell(\\rho)}\\chi^\\mu_\\rho\n=\n\\sum_{\\lambda\\vdash n}\\frac{1}{z_\\lambda}\n\\sum_{\\rho\\in\\operatorname{Ev}(\\lambda)}\\chi^{(n,n)}_\\rho\n=\n\\begin{cases}\n\\binom{n/2+2}{2},& n\\text{ even},\\\\\n0,& n\\text{ odd}.\n\\end{cases}\n$$",
+      "title": "Hemmer–Straub–Westrem Conjecture 6.1 on weighted Ev character averages"
+    },
+    "zh": {
+      "contribution": "目标同时刻画两个加权平均的相等性及其共同值，特征标值由三变量多项式的系数给出。",
+      "credit": "David J. Hemmer、Armin Straub 与 Karlee J. Westrem 在 arXiv:2509.02796v1 提出猜想 6.1。原文第 4 至 5 节证明逐分拆恒等式 (2.4) 在单一部件大小时成立。固定的 TrureTuring 声明在系数模型中证明了两条加权等式。",
+      "motivation": "以中心化子大小的倒数为权重，对正整数的所有分拆累加 Ev 特征标和，所得结果有一个取决于奇偶性的闭式。",
+      "statement": "设 $\\lambda\\vdash n$，$m_j$ 为部件 $j$ 在 $\\lambda$ 中的重数，并令 $z_\\lambda=\\prod_{j=1}^n j^{m_j}m_j!$。将每次出现的部件 $a$ 独立替换为一个部件 $2a$ 或两个部件 $(a,a)$，再将部件排序，得到多重集 $\\operatorname{Ev}(\\lambda)$。相同的结果按重数计入。令 $R_3(2n)$ 为 $2n$ 的至多含三个部件且各部件均为偶数的分拆集合。记 $\\ell(\\rho)$ 为 $\\rho$ 的部件数，$\\chi^\\mu_\\rho$ 为对称群 $S_{2n}$ 中由 $\\mu$ 标记的不可约特征标在循环型 $\\rho$ 上的取值。\n\n证明对每个整数 $n\\ge 1$，下列两条等式均成立。\n\n$$\n\\sum_{\\lambda\\vdash n}\\frac{1}{z_\\lambda}\n\\sum_{\\rho\\in\\operatorname{Ev}(\\lambda)}\\sum_{\\mu\\in R_3(2n)}\n(-1)^{\\ell(\\rho)}\\chi^\\mu_\\rho\n=\n\\sum_{\\lambda\\vdash n}\\frac{1}{z_\\lambda}\n\\sum_{\\rho\\in\\operatorname{Ev}(\\lambda)}\\chi^{(n,n)}_\\rho\n=\n\\begin{cases}\n\\binom{n/2+2}{2},& n\\text{ 为偶数},\\\\\n0,& n\\text{ 为奇数}.\n\\end{cases}\n$$",
+      "title": "Hemmer–Straub–Westrem 猜想 6.1：Ev 特征标的加权平均"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-080709-F89B-HemmerStraubWestremWeightedEvAverage",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the rectangle is (1,1,0), the Ev outcomes are (2) and (1,1), and the closed form gives 0. The smallest positive even input is n = 2 with value 3. Missing parts contribute a centralizer factor of 1 and shorter shapes are padded with zeros.",
+    "correspondence": {
+      "conclusion": "For each n ≥ 1 the signed, weighted even-row average equals the unsigned, weighted rectangular average, which is the displayed binomial value for even n and zero for odd n.",
+      "correspondence": "Deleting zeros identifies the filtered tuples with R₃(2n). Each recursion branch identifies one Ev choice, with length and the product of power sums preserved by sorting. The product of centralizer factors uses the multiplicities of all present part sizes. Multiplying out the denominator x₀²x₁ in (5.2) turns its constant term into the coefficient at μ+(2,1,0). The cast to ℚ preserves the integer character sums and implements the weights in both equalities.",
+      "definitions": "The outer index is a partition of n. The weight is the reciprocal centralizer size. Ev counts every independent replacement, and R₃ consists of weakly decreasing even triples of total 2n after zero padding. Characters are extracted from the Vandermonde times the cycle power sums.",
+      "hypotheses": "The common integer n is positive. The partition type supplies positive parts summing to n, and each Ev output has total 2n.",
+      "reviewer": "site-review-mnIeHo79743-mzn3VEubl-zVwS-gNs20AV5FwQXIEoU",
+      "scope": "The formal statement is arXiv v1 Conjecture 6.1 as a conjunction in the classical Frobenius coefficient presentation. Conjecture 2.3 quantifies each individual partition and has its own registration. Higher row bounds, the weighted q-series, and the explicit bijection are separate questions.",
+      "source_statement": "Hemmer, Straub, and Westrem, arXiv:2509.02796v1, §6, page 12, Conjecture 6.1, equation (6.1), with notation from §§1–3 and the character formula from §5."
+    },
+    "dependencies": "The correspondence uses arXiv v1 §1, §2, Lemma 3.1, and equation (5.2) with the padding observation in the proof of Theorem 5.2. The frozen Lean target uses Mathlib. TrureTuring supplies a solution to the target through a separate proof submission.",
+    "domains": "The degree is a positive integer. Outer indices are Nat.Partition n, cycle types are lists of positive lengths with sum 2n, and padded shapes are triples of naturals. Character coefficients are integers and the weighted sums are rational.",
+    "nonvacuity": "For each positive n the partition (n) exists, its Ev expansion has two entries, the even-row shape (2n,0,0) exists, and every centralizer size is positive.",
+    "preparer": "site-publication-4a6a139d1b25928b449ffd32276aa45e4fba128f",
+    "reviewer": "site-review-mnIeHo79743-mzn3VEubl-zVwS-gNs20AV5FwQXIEoU",
+    "source_sha256": "cd082b1d7cf26fcdb6860559a8e348a2093689dcc467259f38a2bb836c2c82b1",
+    "target_digest": "0ce7696c8d4f8e550b646d4fc214f6897f5cb7221dbba086eeab7b4f72f19b1a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David J. Hemmer",
+      "Armin Straub",
+      "Karlee J. Westrem"
+    ],
+    "locator": "arXiv:2509.02796v1, §6, p. 12, Conjecture 6.1, equation (6.1).",
+    "path": "README.md",
+    "prior_credit": "Hemmer, Straub, and Westrem proposed the weighted identity in Conjecture 6.1. Their §§4–5 prove the pointwise identity (2.4) for partitions with a single part size. TrureTuring proves both weighted equalities for every positive n using the Frobenius coefficient formula. Identification with the trace of an internal partition-indexed Specht representation remains a separate formalization obligation.\n\nHemmer、Straub 与 Westrem 在猜想 6.1 中提出该加权恒等式。原文第 4–5 节为仅含一种部件大小的分拆证明了逐分拆恒等式 (2.4)。TrureTuring 用 Frobenius 系数公式证明了所有正整数 n 的两条加权等式。该公式与 Lean 内部按分拆标记的 Specht 表示迹字符的等价仍待形式化。",
+    "revision": "4a6a139d1b25928b449ffd32276aa45e4fba128f",
+    "sha256": "cd082b1d7cf26fcdb6860559a8e348a2093689dcc467259f38a2bb836c2c82b1"
+  },
+  "source_digest": "cd082b1d7cf26fcdb6860559a8e348a2093689dcc467259f38a2bb836c2c82b1",
+  "sources": {
+    "README.md": {
+      "sha256": "cd082b1d7cf26fcdb6860559a8e348a2093689dcc467259f38a2bb836c2c82b1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Independent doubling or splitting of each part, with multiplicity. -/\ndef HSW17.evTypes : List ℕ → List (List ℕ)\n  | [] => [[]]\n  | a :: parts =>\n    (evTypes parts).map (2 * a :: ·) ++ (evTypes parts).map (fun ρ => a :: a :: ρ)\n\n/-- Even-row partitions of total size `m` with at most three rows, padded by zeros. -/\ndef HSW17.evenShapes (m : ℕ) : Finset (Fin 3 → ℕ) :=\n  (Finset.Nat.antidiagonalTuple 3 m).filter fun μ =>\n    μ 1 ≤ μ 0 ∧ μ 2 ≤ μ 1 ∧ ∀ i, Even (μ i)\n\n/-- Frobenius's coefficient formula for a character indexed by at most three rows. -/\nnoncomputable def HSW17.frobeniusCharacter (μ : Fin 3 → ℕ) (ρ : List ℕ) : ℤ :=\n  let x : Fin 3 → MvPolynomial (Fin 3) ℤ := MvPolynomial.X\n  let alternant := (x 0 - x 1) * (x 0 - x 2) * (x 1 - x 2)\n  let powerSums := (ρ.map (MvPolynomial.psum (Fin 3) ℤ)).prod\n  (alternant * powerSums).coeff\n    (Finsupp.equivFunOnFinite.symm fun i => μ i + (2 - (i : ℕ)))\n\n/-- The reciprocal centralizer size. Index `i` counts parts of size `i + 1`. -/\nnoncomputable def HSW17.weight {n : ℕ} (lam : Nat.Partition n) : ℚ :=\n  let counts := (lam.parts.map Nat.pred).toFinsupp\n  let centralizerSize : ℕ := counts.prod fun i m => (i + 1) ^ m * Nat.factorial m\n  (centralizerSize : ℚ)⁻¹\n\nnoncomputable def HSW17.leftAverage (n : ℕ) : ℚ :=\n  ∑ lam : Nat.Partition n, HSW17.weight lam *\n    ((((HSW17.evTypes lam.parts.toList).map fun ρ =>\n      ∑ μ ∈ HSW17.evenShapes (2 * n),\n        (-1 : ℤ) ^ ρ.length * HSW17.frobeniusCharacter μ ρ).sum : ℤ) : ℚ)\n\nnoncomputable def HSW17.rightAverage (n : ℕ) : ℚ :=\n  ∑ lam : Nat.Partition n, HSW17.weight lam *\n    ((((HSW17.evTypes lam.parts.toList).map fun ρ =>\n      HSW17.frobeniusCharacter ![n, n, 0] ρ).sum : ℤ) : ℚ)\n\n/-- Hemmer–Straub–Westrem, arXiv:2509.02796v1, Conjecture 6.1, equation (6.1). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    HSW17.leftAverage n = HSW17.rightAverage n ∧\n      HSW17.rightAverage n = if Even n then (((n / 2 + 2).choose 2 : ℕ) : ℚ) else 0\n",
+    "state": "preparing",
+    "target_digest": "0ce7696c8d4f8e550b646d4fc214f6897f5cb7221dbba086eeab7b4f72f19b1a"
+  },
+  "target_id": "proposition"
+}
