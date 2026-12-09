@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-080709-F89B-HemmerStraubWestremWeightedEvAverage",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a partition $\\lambda\\vdash n$, let $m_j$ be the multiplicity of its part $j$ and let $z_\\lambda=\\prod_{j=1}^n j^{m_j}m_j!$. Form the multiset $\\operatorname{Ev}(\\lambda)$ by independently replacing each occurrence of a part $a$ by $2a$ or by two parts $(a,a)$, then sorting the parts. Count coincident outcomes with multiplicity. Let $R_3(2n)$ be the set of partitions of $2n$ into at most three parts, each even. Here $\\ell(\\rho)$ is the number of parts of $\\rho$, and $\\chi^\\mu_\\rho$ is the irreducible character of the symmetric group $S_{2n}$ indexed by $\\mu$, evaluated at cycle type $\\rho$.\n\nFor every integer $n\\ge 1$, prove the two equalities\n\n$$\n\\sum_{\\lambda\\vdash n}\\frac{1}{z_\\lambda}\n\\sum_{\\rho\\in\\operatorname{Ev}(\\lambda)}\\sum_{\\mu\\in R_3(2n)}\n(-1)^{\\ell(\\rho)}\\chi^\\mu_\\rho\n=\n\\sum_{\\lambda\\vdash n}\\frac{1}{z_\\lambda}\n\\sum_{\\rho\\in\\operatorname{Ev}(\\lambda)}\\chi^{(n,n)}_\\rho\n=\n\\begin{cases}\n\\binom{n/2+2}{2},& n\\text{ even},\\\\\n0,& n\\text{ odd}.\n\\end{cases}\n$$",
+          "title": "Hemmer–Straub–Westrem Conjecture 6.1 on weighted Ev character averages",
+          "value": "The conjecture evaluates two character sums over all partitions of n and gives a closed form depending only on the parity and size of n."
+        },
+        "zh": {
+          "statement": "设 $\\lambda\\vdash n$，$m_j$ 为部件 $j$ 在 $\\lambda$ 中的重数，并令 $z_\\lambda=\\prod_{j=1}^n j^{m_j}m_j!$。将每次出现的部件 $a$ 独立替换为一个部件 $2a$ 或两个部件 $(a,a)$，再将部件排序，得到多重集 $\\operatorname{Ev}(\\lambda)$。相同的结果按重数计入。令 $R_3(2n)$ 为 $2n$ 的至多含三个部件且各部件均为偶数的分拆集合。记 $\\ell(\\rho)$ 为 $\\rho$ 的部件数，$\\chi^\\mu_\\rho$ 为对称群 $S_{2n}$ 中由 $\\mu$ 标记的不可约特征标在循环型 $\\rho$ 上的取值。\n\n证明对每个整数 $n\\ge 1$，下列两条等式均成立。\n\n$$\n\\sum_{\\lambda\\vdash n}\\frac{1}{z_\\lambda}\n\\sum_{\\rho\\in\\operatorname{Ev}(\\lambda)}\\sum_{\\mu\\in R_3(2n)}\n(-1)^{\\ell(\\rho)}\\chi^\\mu_\\rho\n=\n\\sum_{\\lambda\\vdash n}\\frac{1}{z_\\lambda}\n\\sum_{\\rho\\in\\operatorname{Ev}(\\lambda)}\\chi^{(n,n)}_\\rho\n=\n\\begin{cases}\n\\binom{n/2+2}{2},& n\\text{ 为偶数},\\\\\n0,& n\\text{ 为奇数}.\n\\end{cases}\n$$",
+          "title": "Hemmer–Straub–Westrem 猜想 6.1：Ev 特征标的加权平均",
+          "value": "该猜想计算遍历 n 的全部分拆得到的两项特征标加权和，并给出仅依赖 n 的奇偶性与大小的闭式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David J. Hemmer",
+          "Armin Straub",
+          "Karlee J. Westrem"
+        ],
+        "locator": "arXiv:2509.02796v1, §6, p. 12, Conjecture 6.1, equation (6.1).",
+        "path": "README.md",
+        "prior_credit": "Hemmer, Straub, and Westrem proposed the weighted identity in Conjecture 6.1. Their §§4–5 prove the pointwise identity (2.4) for partitions with a single part size. TrureTuring proves both weighted equalities for every positive n using the Frobenius coefficient formula. Identification with the trace of an internal partition-indexed Specht representation remains a separate formalization obligation.\n\nHemmer、Straub 与 Westrem 在猜想 6.1 中提出该加权恒等式。原文第 4–5 节为仅含一种部件大小的分拆证明了逐分拆恒等式 (2.4)。TrureTuring 用 Frobenius 系数公式证明了所有正整数 n 的两条加权等式。该公式与 Lean 内部按分拆标记的 Specht 表示迹字符的等价仍待形式化。",
+        "revision": "4a6a139d1b25928b449ffd32276aa45e4fba128f",
+        "sha256": "cd082b1d7cf26fcdb6860559a8e348a2093689dcc467259f38a2bb836c2c82b1"
+      },
+      "state": "preparing",
+      "target_digest": "0ce7696c8d4f8e550b646d4fc214f6897f5cb7221dbba086eeab7b4f72f19b1a"
+    }
+  }
 }
