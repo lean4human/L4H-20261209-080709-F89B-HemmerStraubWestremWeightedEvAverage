@@ -24,6 +24,30 @@
           "value": "该猜想计算遍历 n 的全部分拆得到的两项特征标加权和，并给出仅依赖 n 的奇偶性与大小的闭式。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 the rectangle is (1,1,0), the Ev outcomes are (2) and (1,1), and the closed form gives 0. The smallest positive even input is n = 2 with value 3. Missing parts contribute a centralizer factor of 1 and shorter shapes are padded with zeros.",
+        "correspondence": {
+          "conclusion": "For each n ≥ 1 the signed, weighted even-row average equals the unsigned, weighted rectangular average, which is the displayed binomial value for even n and zero for odd n.",
+          "correspondence": "Deleting zeros identifies the filtered tuples with R₃(2n). Each recursion branch identifies one Ev choice, with length and the product of power sums preserved by sorting. The product of centralizer factors uses the multiplicities of all present part sizes. Multiplying out the denominator x₀²x₁ in (5.2) turns its constant term into the coefficient at μ+(2,1,0). The cast to ℚ preserves the integer character sums and implements the weights in both equalities.",
+          "definitions": "The outer index is a partition of n. The weight is the reciprocal centralizer size. Ev counts every independent replacement, and R₃ consists of weakly decreasing even triples of total 2n after zero padding. Characters are extracted from the Vandermonde times the cycle power sums.",
+          "hypotheses": "The common integer n is positive. The partition type supplies positive parts summing to n, and each Ev output has total 2n.",
+          "reviewer": "site-review-mnIeHo79743-mzn3VEubl-zVwS-gNs20AV5FwQXIEoU",
+          "scope": "The formal statement is arXiv v1 Conjecture 6.1 as a conjunction in the classical Frobenius coefficient presentation. Conjecture 2.3 quantifies each individual partition and has its own registration. Higher row bounds, the weighted q-series, and the explicit bijection are separate questions.",
+          "source_statement": "Hemmer, Straub, and Westrem, arXiv:2509.02796v1, §6, page 12, Conjecture 6.1, equation (6.1), with notation from §§1–3 and the character formula from §5."
+        },
+        "dependencies": "The correspondence uses arXiv v1 §1, §2, Lemma 3.1, and equation (5.2) with the padding observation in the proof of Theorem 5.2. The frozen Lean target uses Mathlib. TrureTuring supplies a solution to the target through a separate proof submission.",
+        "domains": "The degree is a positive integer. Outer indices are Nat.Partition n, cycle types are lists of positive lengths with sum 2n, and padded shapes are triples of naturals. Character coefficients are integers and the weighted sums are rational.",
+        "evidence": {
+          "audit_sha256": "c3a94f626c2c65939a6590cdb44b96e222741845e130e597f03f191462b93118",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f1fa2a1219c3ee71713f8a0ca1aa48583468ccc7cd3f86ec5831cae42851727d"
+        },
+        "nonvacuity": "For each positive n the partition (n) exists, its Ev expansion has two entries, the even-row shape (2n,0,0) exists, and every centralizer size is positive.",
+        "preparer": "site-publication-4a6a139d1b25928b449ffd32276aa45e4fba128f",
+        "reviewer": "site-review-mnIeHo79743-mzn3VEubl-zVwS-gNs20AV5FwQXIEoU",
+        "source_sha256": "cd082b1d7cf26fcdb6860559a8e348a2093689dcc467259f38a2bb836c2c82b1",
+        "target_digest": "0ce7696c8d4f8e550b646d4fc214f6897f5cb7221dbba086eeab7b4f72f19b1a"
+      },
       "source": {
         "authors": [
           "David J. Hemmer",
@@ -36,7 +60,7 @@
         "revision": "4a6a139d1b25928b449ffd32276aa45e4fba128f",
         "sha256": "cd082b1d7cf26fcdb6860559a8e348a2093689dcc467259f38a2bb836c2c82b1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0ce7696c8d4f8e550b646d4fc214f6897f5cb7221dbba086eeab7b4f72f19b1a"
     }
   }
