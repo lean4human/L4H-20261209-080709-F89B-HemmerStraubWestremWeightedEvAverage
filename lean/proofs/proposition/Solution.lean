@@ -21,5 +21,6 @@ private theorem hsw17_rightAverage_eq (n : ℕ) :
     hsw17_evTypes_eq] <;> rfl
 
 theorem wishpool_solution : wishpool_target_prop := by
-  simpa only [wishpool_target_prop, hsw17_leftAverage_eq, hsw17_rightAverage_eq] using
+  simpa only [wishpool_target_prop, HemmerStraubWestremWeightedAverage.claim,
+    hsw17_leftAverage_eq, hsw17_rightAverage_eq] using
     HemmerStraubWestremWeightedAverage.result
